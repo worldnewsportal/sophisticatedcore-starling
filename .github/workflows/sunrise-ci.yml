@@ -1,0 +1,31 @@
+# Starter CI workflow for checking and building this Sunrise native mod.
+# Verify the Sunrise mod tool installation step against the official release docs:
+# https://github.com/sunrise-org/sunrise/blob/main/docs/modding/src/how-to/publish.md
+name: Sunrise Mod CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify project manifests
+        run: |
+          test -f sunrise-mod.toml
+          test -f Cargo.toml
+          test -f src/lib.rs
+
+      - name: Note on Sunrise SDK & build
+        run: |
+          echo "Install cargo-sunrise-mod (matching pinned commit 814d486a73389a36d02a4e5b1e04e43edd13a439)"
+          echo "then run: cargo sunrise-mod check && cargo sunrise-mod build"
