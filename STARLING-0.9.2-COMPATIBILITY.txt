@@ -1,0 +1,13 @@
+Compatibility patch for Starling 0.9.2 / Sunrise SDK 814d486
+
+Changes:
+- EntityRef::velocity -> EntityRef::delta_movement.
+- EntityRef::set_velocity -> EntityRef::set_delta_movement; the Result is intentionally
+  ignored, preserving the source mod's previous best-effort movement behavior.
+- AttachmentCodec encode/decode callbacks now accept CodecContext; encode returns
+  Ok(Some(compound)) under the SDK's current persistence contract.
+- Updated the [native].sunrise pin to the SDK whose API source matches Starling 0.9.2.
+- Kept the existing horizon-mixins revision; it matches Starling 0.9.2's source.
+
+This is a source/API compatibility patch only. A successful Starling build and in-game
+behavior still need to be verified on the target device.

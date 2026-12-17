@@ -1,0 +1,30 @@
+[package]
+name = "mod-sophisticatedcore"
+version = "0.5.4"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Sophisticated Backpacks and Storage for Sunrise: tiered backpacks, chests, barrels and shulker boxes with upgrades"
+# Ported from: Sophisticated Core, Backpacks and Storage (Salandora's Fabric ports, GPL-3.0).
+# Cargo's name and version are not the mod's identity: sunrise-mod.toml is.
+publish = false
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .sunrise/sdk/ by any `cargo sunrise-mod` command.
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
+
+# Standalone workspace for this mod package.
+[workspace]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.95"
+license = "PolyForm-Shield-1.0.0"
+
+[workspace.lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+needless_range_loop = "allow"
+large_enum_variant = "allow"
+
+[lints]
+workspace = true

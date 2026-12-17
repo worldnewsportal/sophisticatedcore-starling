@@ -1,0 +1,13 @@
+I am giving you the complete Sunrise / Starling 0.9.2 (Minecraft Rust Edition, Java 26.3 rewritten in Rust) source project for `sophisticatedcore` (which combines Sophisticated Backpacks and Sophisticated Storage), along with `DOCS_FOR_AI_AGENT.md` and `UI_PARITY_ROADMAP.md`.
+
+Please read `DOCS_FOR_AI_AGENT.md` first before making any changes.
+
+Goal:
+Make our Rust Edition version match the original Java Edition Sophisticated Backpacks and Sophisticated Storage mods as closely as possible — aiming for **Zero Difference** in GUIs, buttons, icons, upgrade side tabs, Decoration Table layout, scrollbar, cursor drag-and-drop behavior, and item/container display.
+
+Requirements:
+1. Keep all prior fixes intact (44 fixed stripped-wood IDs, 14 removed Chipped recipes, removed stale `page.toml`/`page/world.png`).
+2. Reuse the 10 original GUI textures already bundled under `assets/` (`storage_background_9/12*.png`, `gui_controls.png`, `icons.png`, `slots_background.png`, `decoration_table.png`, `decoration_table_elements.png`, `limited_barrels.png`).
+3. Verify compilation with `cargo sunrise-mod check` and `cargo sunrise-mod build` against pinned Sunrise commit `814d486a73389a36d02a4e5b1e04e43edd13a439` (and Starling 0.9.2 on Android).
+4. Replace the generic `open_menu` paged-chest UI and flattened control rows with the authentic Java-style backgrounds, collapsible side upgrade tabs, toolbar buttons, and real cursor drag-and-drop (using custom screen APIs or `[[native.bridge]]` / `[[native.mixin]]` if needed).
+5. Return the updated `.smod` package and clearly report what was verified by compilation and in-game testing.
