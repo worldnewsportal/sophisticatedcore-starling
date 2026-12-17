@@ -58,14 +58,19 @@ jobs:
               zf.extractall(temp)
 
           file_count = 0
-          for source in temp.iterdir():
-              target = root / source.name
-              if source.is_dir():
-                  shutil.copytree(source, target, dirs_exist_ok=True)
-                  file_count += sum(1 for p in source.rglob("*") if p.is_file())
-              else:
-                  shutil.copy2(source, target)
-                  file_count += 1
+          for source in temp.rglob("*"):
+              if not source.is_file():
+                  continue
+              relative = source.relative_to(temp)
+              # The connected GitHub App cannot push workflow files (missing workflows permission).
+              # Preserve this importer and skip only workflow files shipped inside the archive.
+              if len(relative.parts) >= 2 and relative.parts[0] == ".github" and relative.parts[1] == "workflows":
+                  print(f"Skipping archived workflow file: {relative}")
+                  continue
+              target = root / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, target)
+              file_count += 1
 
           archive.unlink()
           shutil.rmtree(root / ".import", ignore_errors=True)
