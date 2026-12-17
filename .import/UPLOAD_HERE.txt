@@ -1,0 +1,6 @@
+Upload the archive named:
+
+sophisticatedcore-starling-0.9.2-ai-handoff-updated.zip
+
+to this .import folder through GitHub's web upload page.
+After the upload commit reaches main, the Import complete Starling project archive workflow will extract it, merge all project files into the repository root, and remove the temporary archive.
