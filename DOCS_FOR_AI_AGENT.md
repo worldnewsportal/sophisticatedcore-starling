@@ -106,7 +106,7 @@ behavior still need to be verified on the target device.
 - `src/render.rs` — 3D renderer for painted barrels & Limited Barrels front items, counts, fill levels, and upgrade icons.
 - `src/chest_render.rs` — 3D renderer for animated chest & shulker box lids, locks, paint, and tier overlays.
 - `src/upgrade_click.rs` — World click handling to insert upgrades into placed storages/controllers.
-- `src/lib.rs` — Entrypoint (`#od_api::sunrise_mod]`), hook wiring, session management, client keys, and tooltip handling.
+- `src/lib.rs` — Entrypoint (`#[mod_api::sunrise_mod]`), hook wiring, session management, client keys, and tooltip handling.
 
 ## 4. Bundled Original Java GUI Textures (Already in `assets/`)
 

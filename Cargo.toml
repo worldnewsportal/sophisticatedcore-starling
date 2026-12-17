@@ -28,3 +28,4 @@ large_enum_variant = "allow"
 
 [lints]
 workspace = true
+
